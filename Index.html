@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amari's Big Europe Adventure</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy:    #1B2A4A;
+    --amber:   #F5A623;
+    --coral:   #FF6B6B;
+    --teal:    #2EC4B6;
+    --cream:   #FFF8EC;
+    --gold:    #FFD166;
+    --purple:  #7B5EA7;
+    --green:   #3BB273;
+    --white:   #FFFFFF;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: #000;
+    overflow: hidden;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  /* ── SLIDE CONTAINER ── */
+  .slideshow {
+    width: 100vw; height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5vh 6vw;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: transform 0.55s cubic-bezier(0.77,0,0.18,1), opacity 0.55s ease;
+    pointer-events: none;
+  }
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: all;
+  }
+  .slide.exit-left {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  /* ── BACKGROUNDS ── */
+  .bg-navy    { background: var(--navy); }
+  .bg-coral   { background: linear-gradient(135deg, #C94B4B 0%, #4B134F 100%); }
+  .bg-teal    { background: linear-gradient(135deg, #134E5E 0%, #71B280 100%); }
+  .bg-purple  { background: linear-gradient(135deg, #4A1942 0%, #7B5EA7 100%); }
+  .bg-blue    { background: linear-gradient(135deg, #1B2A4A 0%, #1565C0 100%); }
+  .bg-green   { background: linear-gradient(135deg, #134E5E 0%, #3BB273 100%); }
+  .bg-amber   { background: linear-gradient(135deg, #D35400 0%, #F5A623 100%); }
+  .bg-gold    { background: linear-gradient(135deg, #B7791F 0%, #FBBF24 100%); }
+  .bg-ocean   { background: linear-gradient(135deg, #0F2027 0%, #203A43 50%, #2C5364 100%); }
+  .bg-magic   { background: linear-gradient(135deg, #0F0C29 0%, #302B63 50%, #24243E 100%); }
+  .bg-sunset  { background: linear-gradient(135deg, #F83600 0%, #F9D423 100%); }
+  .bg-forest  { background: linear-gradient(135deg, #134E5E 0%, #1D976C 100%); }
+  .bg-beach   { background: linear-gradient(135deg, #00B4DB 0%, #0083B0 100%); }
+  .bg-hk      { background: linear-gradient(135deg, #C94B4B 0%, #8B1A1A 100%); }
+  .bg-disney  { background: linear-gradient(135deg, #0D47A1 0%, #1565C0 80%, #283593 100%); }
+  .bg-finland { background: linear-gradient(135deg, #1B4F8A 0%, #2196F3 100%); }
+  .bg-estonia { background: linear-gradient(135deg, #4A235A 0%, #7B3FA0 100%); }
+  .bg-portugal{ background: linear-gradient(135deg, #A31621 0%, #FF6B35 100%); }
+  .bg-sintra  { background: linear-gradient(135deg, #1F1035 0%, #C94B4B 100%); }
+  .bg-lagos   { background: linear-gradient(135deg, #0083B0 0%, #00B4DB 60%, #00CDAC 100%); }
+  .bg-home    { background: linear-gradient(135deg, #1B2A4A 0%, #2EC4B6 100%); }
+
+  /* ── TYPOGRAPHY ── */
+  h1, h2, h3, .display {
+    font-family: 'Fredoka One', cursive;
+    line-height: 1.1;
+    color: var(--white);
+    text-align: center;
+  }
+  .display { font-size: clamp(3rem, 8vw, 8rem); }
+  h1 { font-size: clamp(2.2rem, 5.5vw, 5.5rem); }
+  h2 { font-size: clamp(1.8rem, 4vw, 4rem); }
+  h3 { font-size: clamp(1.2rem, 2.5vw, 2.5rem); }
+
+  p, li, .body {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(1rem, 2.2vw, 2rem);
+    color: rgba(255,255,255,0.92);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .label {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: clamp(0.75rem, 1.5vw, 1.4rem);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0.5em;
+  }
+
+  /* ── LAYOUT HELPERS ── */
+  .row { display: flex; align-items: center; justify-content: center; gap: 2vw; flex-wrap: wrap; width: 100%; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 1.5vh; }
+  .spacer { height: 2vh; }
+
+  /* ── CARD ── */
+  .card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+    border-radius: 1.5rem;
+    padding: 2vh 2.5vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8vh;
+    flex: 1;
+    min-width: 18vw;
+    max-width: 28vw;
+  }
+  .card-sm {
+    background: rgba(255,255,255,0.12);
+    border-radius: 1rem;
+    padding: 1.2vh 1.8vw;
+    display: flex; align-items: center; gap: 1.2vw;
+    width: 100%;
+  }
+
+  /* ── BADGE / PILL ── */
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    border-radius: 999px;
+    padding: 0.4em 1.2em;
+    font-weight: 800;
+    font-size: clamp(0.8rem, 1.6vw, 1.5rem);
+    color: #fff;
+  }
+  .badge-gold {
+    background: var(--gold);
+    color: #1B2A4A;
+  }
+
+  /* ── EMOJI ── */
+  .emoji-lg { font-size: clamp(3rem, 7vw, 7rem); line-height: 1; }
+  .emoji-md { font-size: clamp(2rem, 4.5vw, 4.5rem); line-height: 1; }
+  .emoji-sm { font-size: clamp(1.5rem, 3vw, 3rem); line-height: 1; }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; text-align: left; width: 100%; }
+  .checklist li {
+    display: flex; align-items: center; gap: 1.2vw;
+    font-size: clamp(1rem, 2vw, 1.8rem);
+    font-weight: 700;
+    color: #fff;
+    padding: 0.6vh 0;
+  }
+  .check-box {
+    width: clamp(1.4rem, 2.5vw, 2.4rem);
+    height: clamp(1.4rem, 2.5vw, 2.4rem);
+    border-radius: 0.4rem;
+    border: 3px solid rgba(255,255,255,0.6);
+    flex-shrink: 0;
+  }
+
+  /* ── MISSION CARD ── */
+  .mission {
+    background: rgba(0,0,0,0.3);
+    border-radius: 1.5rem;
+    padding: 2.5vh 3vw;
+    border: 2px solid rgba(255,255,255,0.2);
+    width: 100%;
+    max-width: 80vw;
+  }
+  .mission-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(0.9rem, 1.8vw, 1.6rem);
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5em;
+    text-align: center;
+  }
+
+  /* ── QUESTION CARD ── */
+  .question {
+    background: rgba(255,255,255,0.15);
+    border-radius: 1.5rem;
+    padding: 2.5vh 3vw;
+    max-width: 75vw;
+    width: 100%;
+  }
+  .question p { font-weight: 800; font-size: clamp(1.2rem, 2.5vw, 2.2rem); }
+
+  /* ── ROUTE ARROW ── */
+  .route-item {
+    display: flex; flex-direction: column; align-items: center; gap: 0.3vh;
+  }
+  .route-arrow { font-size: clamp(1.2rem, 2vw, 2rem); color: rgba(255,255,255,0.5); }
+
+  /* ── SECTION STAMP ── */
+  .section-stamp {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(0.7rem, 1.5vw, 1.4rem);
+    background: rgba(255,255,255,0.2);
+    border: 3px solid rgba(255,255,255,0.4);
+    border-radius: 0.5rem;
+    padding: 0.3em 1em;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 1.5vh;
+  }
+
+  /* ── AWARD ── */
+  .award-card {
+    background: rgba(255,255,255,0.12);
+    border-radius: 1rem;
+    padding: 1.5vh 2vw;
+    min-width: 18vw;
+    max-width: 22vw;
+    flex: 1;
+    text-align: center;
+  }
+  .award-card h3 {
+    font-size: clamp(0.9rem, 1.8vw, 1.6rem);
+    color: var(--gold);
+  }
+  .award-card p {
+    font-size: clamp(0.75rem, 1.4vw, 1.2rem);
+    color: rgba(255,255,255,0.5);
+    margin-top: 0.4em;
+  }
+
+  /* ── PROGRESS & NAV ── */
+  #nav {
+    position: fixed;
+    bottom: 2.5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 1.5vw;
+    z-index: 100;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(10px);
+    border-radius: 999px;
+    padding: 0.8vh 2vw;
+  }
+  #nav button {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    border-radius: 999px;
+    width: clamp(2rem, 3.5vw, 3.2rem);
+    height: clamp(2rem, 3.5vw, 3.2rem);
+    font-size: clamp(1rem, 1.8vw, 1.6rem);
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #nav button:hover { background: rgba(255,255,255,0.3); }
+  #slide-counter {
+    font-family: 'Fredoka One', cursive;
+    color: rgba(255,255,255,0.7);
+    font-size: clamp(0.8rem, 1.5vw, 1.3rem);
+    min-width: 5vw;
+    text-align: center;
+  }
+  #progress-dots {
+    display: flex; gap: 0.4vw; flex-wrap: wrap; max-width: 30vw; justify-content: center;
+  }
+  .dot {
+    width: clamp(5px, 0.7vw, 9px);
+    height: clamp(5px, 0.7vw, 9px);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transition: background 0.3s;
+    flex-shrink: 0;
+  }
+  .dot.active-dot { background: var(--gold); }
+
+  /* ── WIDESCREEN HINT ── */
+  #hint {
+    position: fixed;
+    top: 2vh; right: 2vw;
+    font-size: clamp(0.6rem, 1.1vw, 1rem);
+    color: rgba(255,255,255,0.35);
+    font-family: 'Nunito', sans-serif;
+    z-index: 100;
+  }
+
+  /* ── SLIDE 2 MAP ── */
+  .map-route {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5vw;
+  }
+  .stop {
+    display: flex; flex-direction: column; align-items: center;
+    font-size: clamp(0.8rem, 1.6vw, 1.4rem);
+    font-weight: 800;
+    color: #fff;
+    gap: 0.3vh;
+  }
+  .stop-flag { font-size: clamp(1.8rem, 3.5vw, 3.5rem); }
+  .stop-arrow { font-size: clamp(1.2rem, 2vw, 1.8rem); color: rgba(255,255,255,0.4); align-self: center; margin-top: 1.5vh; }
+
+  /* ── ANSWER BOX ── */
+  .answer-box {
+    background: rgba(255,255,255,0.08);
+    border: 2.5px dashed rgba(255,255,255,0.3);
+    border-radius: 1rem;
+    min-height: 6vh;
+    width: 100%;
+    max-width: 65vw;
+  }
+
+</style>
+</head>
+<body>
+
+<div id="hint">← → arrow keys to navigate</div>
+
+<div class="slideshow" id="slideshow">
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 1 — SECRET MISSION -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-navy active" id="slide-0">
+    <div class="label">Top Secret Briefing</div>
+    <h1>🌍 Amari's Big<br>Europe Adventure</h1>
+    <div class="spacer"></div>
+    <div class="mission">
+      <div class="mission-label">🕵️ Agent Amari — Your Mission:</div>
+      <div class="row" style="gap:1.5vw; flex-wrap:wrap; justify-content:center;">
+        <span class="badge">🏰 Castles</span>
+        <span class="badge">🕳 Secret Tunnels</span>
+        <span class="badge">🏖 Beaches</span>
+        <span class="badge">⛴ Ferries</span>
+        <span class="badge">✨ Disney Magic</span>
+        <span class="badge">🍦 New Foods</span>
+        <span class="badge">🌅 Sunsets</span>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="badge badge-gold">⏱ Mission Duration: 16 Days</div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 2 — WORLD MAP ROUTE -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-ocean" id="slide-1">
+    <div class="label">The Route</div>
+    <h2>Where In The World<br>Are We Going?</h2>
+    <div class="spacer"></div>
+    <div class="map-route">
+      <div class="stop"><span class="stop-flag">🇦🇺</span>Sydney</div>
+      <div class="stop-arrow">→</div>
+      <div class="stop"><span class="stop-flag">🇭🇰</span>Hong Kong</div>
+      <div class="stop-arrow">→</div>
+      <div class="stop"><span class="stop-flag">🇫🇮</span>Helsinki</div>
+      <div class="stop-arrow">→</div>
+      <div class="stop"><span class="stop-flag">🇪🇪</span>Tallinn</div>
+      <div class="stop-arrow">→</div>
+      <div class="stop"><span class="stop-flag">🇵🇹</span>Lisbon</div>
+      <div class="stop-arrow">→</div>
+      <div class="stop"><span class="stop-flag">🇵🇹</span>Lagos</div>
+      <div class="stop-arrow">→</div>
+      <div class="stop"><span class="stop-flag">🇹🇭</span>Bangkok</div>
+      <div class="stop-arrow">→</div>
+      <div class="stop"><span class="stop-flag">🇦🇺</span>Sydney</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="question">
+      <p>💬 Which country are you most excited to visit?</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 3 — COUNTDOWN -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-magic" id="slide-2">
+    <div class="label">Get Ready!</div>
+    <h1>Adventure Countdown</h1>
+    <div class="spacer"></div>
+    <div style="background:rgba(255,255,255,0.1); border-radius:2rem; padding:2.5vh 4vw; margin-bottom:2vh;">
+      <h2 style="color:var(--gold);">Only ___ sleeps until takeoff! ✈️</h2>
+    </div>
+    <div class="row">
+      <div class="card">
+        <span class="emoji-md">🏰</span>
+        <div class="body" style="font-weight:800;">Disneyland</div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">⛴</span>
+        <div class="body" style="font-weight:800;">Ferry Ride</div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">👑</span>
+        <div class="body" style="font-weight:800;">Real Castles</div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">🏖</span>
+        <div class="body" style="font-weight:800;">Beaches</div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">🚤</span>
+        <div class="body" style="font-weight:800;">Cave Boat Trip</div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">🍦</span>
+        <div class="body" style="font-weight:800;">Ice Cream</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 4 — HONG KONG ARRIVAL -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-hk" id="slide-3">
+    <div class="section-stamp">🇭🇰 Stop #1</div>
+    <div class="display">Hong Kong</div>
+    <div class="spacer"></div>
+    <div class="row">
+      <div class="card">
+        <span class="emoji-md">🌆</span>
+        <div class="body" style="font-weight:800;">Over 7 million<br>people!</div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">🥟</span>
+        <div class="body" style="font-weight:800;">Amazing<br>food</div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">🏰</span>
+        <div class="body" style="font-weight:800;">Home of<br>Disneyland</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 5 — DISNEY EXPLORERS LODGE -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-disney" id="slide-4">
+    <div class="section-stamp">✨ Disney Explorers Lodge</div>
+    <h1>Tonight We Sleep Inside<br>a Disney Hotel!</h1>
+    <div class="spacer"></div>
+    <div class="mission">
+      <div class="mission-label">⭐ Amari's Mission — Can You Find:</div>
+      <div class="row" style="gap:1.5vw; margin-top:1vh;">
+        <span class="badge">🔍 Hidden Mickeys</span>
+        <span class="badge">🎨 Cool Decorations</span>
+        <span class="badge">🎭 Your Fave Disney Character</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 6 — DISNEYLAND DAY -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-disney" id="slide-5">
+    <div class="section-stamp">🎢 Disneyland Day</div>
+    <h1>The Big Day!</h1>
+    <div class="spacer"></div>
+    <div class="row" style="align-items:stretch;">
+      <div class="card">
+        <span class="emoji-md">🎢</span>
+        <h3>Favourite Ride?</h3>
+        <div class="answer-box" style="min-height:5vh; max-width:100%;"></div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">🍭</span>
+        <h3>Favourite Snack?</h3>
+        <div class="answer-box" style="min-height:5vh; max-width:100%;"></div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">🤝</span>
+        <h3>Character to Meet?</h3>
+        <div class="answer-box" style="min-height:5vh; max-width:100%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 7 — FINLAND ARRIVAL -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-finland" id="slide-6">
+    <div class="section-stamp">🇫🇮 Stop #2</div>
+    <div class="display">Finland!</div>
+    <div class="spacer"></div>
+    <div class="row">
+      <div class="card">
+        <span class="emoji-md">❄️</span>
+        <div class="body" style="font-weight:800;">Northern<br>Country</div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">🌲</span>
+        <div class="body" style="font-weight:800;">Forests<br>Everywhere</div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">🚋</span>
+        <div class="body" style="font-weight:800;">Trams in<br>the City</div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">☕</span>
+        <div class="body" style="font-weight:800;">Cinnamon<br>Buns!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 8 — HELSINKI EXPLORER CHALLENGE -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-finland" id="slide-7">
+    <div class="section-stamp">🔍 Helsinki Explorer Challenge</div>
+    <h1>Can You Spot These?</h1>
+    <div class="spacer"></div>
+    <div class="mission" style="max-width:60vw;">
+      <ul class="checklist">
+        <li><span class="check-box"></span><span class="emoji-sm">🚋</span> A tram</li>
+        <li><span class="check-box"></span><span class="emoji-sm">⛵</span> A boat</li>
+        <li><span class="check-box"></span><span class="emoji-sm">⛪</span> A church</li>
+        <li><span class="check-box"></span><span class="emoji-sm">🛒</span> A market</li>
+        <li><span class="check-box"></span><span class="emoji-sm">😂</span> A funny sign</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 9 — FERRY ADVENTURE -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-estonia" id="slide-8">
+    <div class="section-stamp">⛴ Ferry Adventure</div>
+    <h1>We're Catching<br>a Real Ferry!</h1>
+    <div class="spacer"></div>
+    <div class="emoji-lg" style="margin-bottom:2vh;">⛴</div>
+    <div class="question">
+      <p>💬 Have you ever travelled between countries<br>by boat before?</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="row">
+      <span class="badge">🇫🇮 Finland</span>
+      <span style="font-size:2rem; color:rgba(255,255,255,0.5);">→</span>
+      <span class="badge">🇪🇪 Estonia</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 10 — MEDIEVAL TALLINN -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-estonia" id="slide-9">
+    <div class="section-stamp">🇪🇪 Stop #3 — Tallinn</div>
+    <h1>"This City Looks<br>Like a Fairy Tale"</h1>
+    <div class="spacer"></div>
+    <div class="row">
+      <div class="card">
+        <span class="emoji-md">🏰</span>
+        <div class="body" style="font-weight:800;">Towers</div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">🚪</span>
+        <div class="body" style="font-weight:800;">Old Doors</div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">⚔️</span>
+        <div class="body" style="font-weight:800;">Knights</div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">🧙</span>
+        <div class="body" style="font-weight:800;">Magic Streets</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 11 — PORTUGAL ARRIVAL -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-portugal" id="slide-10">
+    <div class="section-stamp">🇵🇹 Stop #4</div>
+    <div class="display">Portugal!</div>
+    <div class="spacer"></div>
+    <div class="row">
+      <div class="card">
+        <span class="emoji-md">🍰</span>
+        <div class="body" style="font-weight:800;">Famous<br>Pastries</div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">☀️</span>
+        <div class="body" style="font-weight:800;">Loads of<br>Sunshine</div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">🏖</span>
+        <div class="body" style="font-weight:800;">Beautiful<br>Beaches</div>
+      </div>
+      <div class="card">
+        <span class="emoji-md">🏰</span>
+        <div class="body" style="font-weight:800;">Magical<br>Palaces</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 12 — MUM & DAD'S ANNIVERSARY -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-sunset" id="slide-11">
+    <h1>Mum &amp; Dad's Special<br>Anniversary ❤️</h1>
+    <div class="spacer"></div>
+    <div style="background:rgba(255,255,255,0.2); border-radius:2rem; padding:3vh 5vw;">
+      <div class="display" style="color:#fff;">20</div>
+      <h3 style="color:rgba(255,255,255,0.9);">Years Together</h3>
+    </div>
+    <div class="spacer"></div>
+    <div class="question">
+      <p>💬 What do you think makes a great<br>family adventure?</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 13 — SINTRA CASTLE DAY -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-sintra" id="slide-12">
+    <div class="section-stamp">🏰 Sintra Castle Day</div>
+    <h1>A Day of Castles!</h1>
+    <div class="spacer"></div>
+    <div class="row" style="align-items:stretch;">
+      <div class="card" style="max-width:35vw;">
+        <span class="emoji-md">🕐</span>
+        <h3>1:00 pm</h3>
+        <div class="body">Quinta da Regaleira</div>
+      </div>
+      <div class="card" style="max-width:35vw;">
+        <span class="emoji-md">🕓</span>
+        <h3>4:00 pm</h3>
+        <div class="body">Pena Palace</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="mission">
+      <div class="mission-label">🗺 Mission</div>
+      <p style="color:var(--gold); font-weight:800; font-size:clamp(1rem,2.2vw,2rem);">Find the most magical place!</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 14 — SECRET TUNNELS -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-magic" id="slide-13">
+    <div class="section-stamp">🕳 Secret Tunnels &amp; Wells</div>
+    <h1>Underground<br>Mysteries!</h1>
+    <div class="spacer"></div>
+    <div class="row" style="margin-bottom:2vh;">
+      <span class="badge">🌀 Initiation Well</span>
+      <span class="badge">🕳 Underground Tunnels</span>
+      <span class="badge">🚪 Hidden Passages</span>
+    </div>
+    <div class="question">
+      <p>💬 Would you rather be a…</p>
+      <div class="row" style="margin-top:1.5vh; gap:1.5vw;">
+        <span class="badge">⚔️ Knight</span>
+        <span class="badge">👸 Princess</span>
+        <span class="badge">🧙 Wizard</span>
+        <span class="badge">🕵️ Explorer</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 15 — PENA PALACE -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-portugal" id="slide-14">
+    <div class="section-stamp">🏰 Pena Palace</div>
+    <h1>"The Most Colourful<br>Castle in Europe"</h1>
+    <div class="spacer"></div>
+    <div class="row" style="margin-bottom:2vh;">
+      <span class="emoji-lg">🟥</span>
+      <span class="emoji-lg">🟨</span>
+      <span class="emoji-lg">🟦</span>
+      <span class="emoji-lg">🟩</span>
+      <span class="emoji-lg">🟪</span>
+    </div>
+    <div class="mission">
+      <div class="mission-label">🎨 Amari's Challenge</div>
+      <h3 style="color:var(--gold);">Count how many colours you can spot!</h3>
+      <div class="answer-box" style="margin-top:1.5vh;"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 16 — FÁTIMA DAY TRIP -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-amber" id="slide-15">
+    <div class="section-stamp">🚌 Day Trip — Fátima</div>
+    <h1>Day Trip Adventure!</h1>
+    <div class="spacer"></div>
+    <div class="row" style="align-items:stretch;">
+      <div class="card" style="max-width:30vw;">
+        <span class="emoji-md">🚌</span>
+        <h3>8:30 am</h3>
+        <div class="body">Bus Departs</div>
+      </div>
+      <div class="card" style="max-width:30vw;">
+        <span class="emoji-md">📍</span>
+        <h3>10:00 am</h3>
+        <div class="body">We Arrive!</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="question">
+      <p>💬 What is one thing you'd<br>like to learn today?</p>
+    </div>
+    <div class="answer-box" style="margin-top:2vh;"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 17 — LAGOS BEACH HOLIDAY -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-lagos" id="slide-16">
+    <div class="section-stamp">🇵🇹 Lagos — Beach Time!</div>
+    <h1>Beach Holiday Time! 🌊</h1>
+    <div class="body" style="font-size:clamp(1rem,2vw,1.8rem); margin-top:1vh;">After all that sightseeing…</div>
+    <div class="spacer"></div>
+    <div class="row">
+      <div class="card">
+        <span class="emoji-lg">🏖</span>
+        <div class="body" style="font-weight:800;">Relax</div>
+      </div>
+      <div class="card">
+        <span class="emoji-lg">🌊</span>
+        <div class="body" style="font-weight:800;">Swim</div>
+      </div>
+      <div class="card">
+        <span class="emoji-lg">🍦</span>
+        <div class="body" style="font-weight:800;">Ice Cream</div>
+      </div>
+      <div class="card">
+        <span class="emoji-lg">😎</span>
+        <div class="body" style="font-weight:800;">Family Time</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 18 — CAVE BOAT ADVENTURE -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-ocean" id="slide-17">
+    <div class="section-stamp">🚤 18 July — 10:00–11:00am</div>
+    <h1>Cave Boat Adventure!</h1>
+    <div class="spacer"></div>
+    <div class="emoji-lg" style="margin-bottom:1.5vh;">🚤</div>
+    <div class="question">
+      <p>💬 What sea creature do you hope to see?</p>
+      <div class="row" style="margin-top:1.5vh; gap:1.5vw;">
+        <span class="badge">🐬 Dolphin</span>
+        <span class="badge">🐟 Fish</span>
+        <span class="badge">🦀 Crab</span>
+        <span class="badge">🧜 Mermaid?</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 19 — LAGOS PHOTO CHALLENGE -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-lagos" id="slide-18">
+    <div class="section-stamp">📸 Lagos Photo Challenge</div>
+    <h1>Take a Photo of<br>Each One!</h1>
+    <div class="spacer"></div>
+    <div class="mission" style="max-width:55vw;">
+      <ul class="checklist">
+        <li><span class="check-box"></span><span class="emoji-sm">⛵</span> A boat</li>
+        <li><span class="check-box"></span><span class="emoji-sm">🏖</span> The beach</li>
+        <li><span class="check-box"></span><span class="emoji-sm">🍦</span> Your ice cream</li>
+        <li><span class="check-box"></span><span class="emoji-sm">🌅</span> A sunset</li>
+        <li><span class="check-box"></span><span class="emoji-sm">🤳</span> Family selfie</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 20 — BANGKOK SLEEP STOP -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-gold" id="slide-19">
+    <div class="section-stamp">🇹🇭 Bangkok — Last Stop!</div>
+    <h1>One Last Adventure<br>Before Home</h1>
+    <div class="spacer"></div>
+    <div class="emoji-lg">🏨</div>
+    <div class="spacer"></div>
+    <div class="mission">
+      <div class="mission-label">🍳 Breakfast Mission</div>
+      <h3 style="color:#1B2A4A;">Rate the hotel breakfast out of 10!</h3>
+      <div class="row" style="margin-top:1.5vh; gap:1vw; flex-wrap:wrap; justify-content:center;">
+        <span class="badge" style="background:rgba(0,0,0,0.15); color:#1B2A4A;">1</span>
+        <span class="badge" style="background:rgba(0,0,0,0.15); color:#1B2A4A;">2</span>
+        <span class="badge" style="background:rgba(0,0,0,0.15); color:#1B2A4A;">3</span>
+        <span class="badge" style="background:rgba(0,0,0,0.15); color:#1B2A4A;">4</span>
+        <span class="badge" style="background:rgba(0,0,0,0.15); color:#1B2A4A;">5</span>
+        <span class="badge" style="background:rgba(0,0,0,0.15); color:#1B2A4A;">6</span>
+        <span class="badge" style="background:rgba(0,0,0,0.15); color:#1B2A4A;">7</span>
+        <span class="badge" style="background:rgba(0,0,0,0.15); color:#1B2A4A;">8</span>
+        <span class="badge" style="background:rgba(0,0,0,0.15); color:#1B2A4A;">9</span>
+        <span class="badge" style="background:rgba(0,0,0,0.15); color:#1B2A4A;">10</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 21 — AMARI'S TRAVEL AWARDS -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-navy" id="slide-20">
+    <div class="section-stamp">🏆 The Awards</div>
+    <h1>Amari's Travel Awards</h1>
+    <div class="spacer"></div>
+    <div class="row" style="align-items:stretch; flex-wrap:wrap; gap:1.5vw;">
+      <div class="award-card">
+        <div class="emoji-sm">🍕</div>
+        <h3>Best Food</h3>
+        <div class="answer-box" style="min-height:3vh; max-width:100%; margin-top:0.5vh;"></div>
+      </div>
+      <div class="award-card">
+        <div class="emoji-sm">🌅</div>
+        <h3>Best View</h3>
+        <div class="answer-box" style="min-height:3vh; max-width:100%; margin-top:0.5vh;"></div>
+      </div>
+      <div class="award-card">
+        <div class="emoji-sm">🏖</div>
+        <h3>Best Beach</h3>
+        <div class="answer-box" style="min-height:3vh; max-width:100%; margin-top:0.5vh;"></div>
+      </div>
+      <div class="award-card">
+        <div class="emoji-sm">🏙</div>
+        <h3>Best City</h3>
+        <div class="answer-box" style="min-height:3vh; max-width:100%; margin-top:0.5vh;"></div>
+      </div>
+      <div class="award-card">
+        <div class="emoji-sm">😂</div>
+        <h3>Funniest Moment</h3>
+        <div class="answer-box" style="min-height:3vh; max-width:100%; margin-top:0.5vh;"></div>
+      </div>
+      <div class="award-card">
+        <div class="emoji-sm">💛</div>
+        <h3>Favourite Memory</h3>
+        <div class="answer-box" style="min-height:3vh; max-width:100%; margin-top:0.5vh;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 22 — LETTER TO FUTURE AMARI -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-purple" id="slide-21">
+    <div class="section-stamp">✉️ A Letter to Future Amari</div>
+    <h1>Dear Future Amari…</h1>
+    <div class="spacer"></div>
+    <div class="mission" style="max-width:72vw;">
+      <div class="mission-label">💭 Write a note to yourself about this trip</div>
+      <div class="question" style="background:rgba(255,255,255,0.08); margin-top:1.5vh;">
+        <p style="font-size:clamp(1.2rem,2.5vw,2.2rem);">"What do you never want to forget?"</p>
+      </div>
+      <div class="answer-box" style="margin-top:2vh; min-height:10vh;"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 23 — MISSION COMPLETE -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide bg-home" id="slide-22">
+    <div class="label">🎉 That's a wrap!</div>
+    <h1>Adventure Complete!</h1>
+    <div class="spacer"></div>
+    <div class="row" style="font-size:clamp(2.5rem,6vw,6rem); gap:1.5vw;">
+      🇭🇰 🇫🇮 🇪🇪 🇵🇹 🇹🇭
+    </div>
+    <div class="spacer"></div>
+    <div class="row" style="flex-wrap:wrap; gap:1.2vw; justify-content:center;">
+      <span class="badge">✈️ Flights</span>
+      <span class="badge">⛴ Ferries</span>
+      <span class="badge">🏰 Castles</span>
+      <span class="badge">🏖 Beaches</span>
+      <span class="badge">✨ Disney</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="badge badge-gold" style="font-size:clamp(1.2rem,2.5vw,2.2rem); padding:0.6em 2em;">
+      🕵️ Mission Accomplished, Agent Amari!
+    </div>
+  </div>
+
+</div><!-- /slideshow -->
+
+<!-- ── NAVIGATION ── -->
+<div id="nav">
+  <button id="btn-prev" title="Previous (←)">‹</button>
+  <div id="progress-dots"></div>
+  <div id="slide-counter">1 / 23</div>
+  <button id="btn-next" title="Next (→)">›</button>
+</div>
+
+<script>
+  const TOTAL = 23;
+  let current = 0;
+  let animating = false;
+
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('progress-dots');
+  const counter = document.getElementById('slide-counter');
+
+  // Build dots
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active-dot' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(d);
+  }
+
+  function updateDots() {
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active-dot', i === current);
+    });
+    counter.textContent = (current + 1) + ' / ' + TOTAL;
+  }
+
+  function goTo(next) {
+    if (animating || next === current) return;
+    animating = true;
+
+    const fromSlide = slides[current];
+    const toSlide = slides[next];
+    const goingForward = next > current;
+
+    // Position incoming slide off-screen
+    toSlide.style.transition = 'none';
+    toSlide.style.transform = goingForward ? 'translateX(100%)' : 'translateX(-100%)';
+    toSlide.style.opacity = '0';
+    toSlide.classList.remove('exit-left');
+    toSlide.classList.remove('active');
+
+    // Force reflow
+    toSlide.offsetHeight;
+
+    // Animate out current
+    toSlide.style.transition = '';
+    fromSlide.style.transition = '';
+
+    fromSlide.style.transform = goingForward ? 'translateX(-100%)' : 'translateX(100%)';
+    fromSlide.style.opacity = '0';
+
+    toSlide.style.transform = 'translateX(0)';
+    toSlide.style.opacity = '1';
+
+    current = next;
+    updateDots();
+
+    setTimeout(() => {
+      fromSlide.classList.remove('active');
+      fromSlide.style.transform = '';
+      fromSlide.style.opacity = '';
+      fromSlide.style.transition = '';
+      toSlide.classList.add('active');
+      toSlide.style.transform = '';
+      toSlide.style.opacity = '';
+      toSlide.style.transition = '';
+      animating = false;
+    }, 600);
+  }
+
+  document.getElementById('btn-prev').addEventListener('click', () => {
+    if (current > 0) goTo(current - 1);
+  });
+  document.getElementById('btn-next').addEventListener('click', () => {
+    if (current < TOTAL - 1) goTo(current + 1);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+      e.preventDefault();
+      if (current < TOTAL - 1) goTo(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (current > 0) goTo(current - 1);
+    } else if (e.key === 'Home') {
+      goTo(0);
+    } else if (e.key === 'End') {
+      goTo(TOTAL - 1);
+    }
+  });
+
+  // Touch/swipe support for TV remotes & tablets
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) {
+      if (dx < 0 && current < TOTAL - 1) goTo(current + 1);
+      if (dx > 0 && current > 0) goTo(current - 1);
+    }
+  }, { passive: true });
+</script>
+</body>
+</html>
